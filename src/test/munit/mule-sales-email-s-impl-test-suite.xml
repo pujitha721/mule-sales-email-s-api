@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="mule-sales-email-s-impl-test-suite.xml" />
+	<munit:test name="mule-sales-email-s-impl-test-suite-mule-sales-email-s-impl-sub-flowTest" doc:id="8baa9b46-d61c-491d-bbc1-2daf20fa9f18" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="2234e592-883b-4229-abf0-affaea780563" processor="email:send">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="sending mail " attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="f438db1b-79f6-4f2c-a769-506b69853069" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="44421cd4-fe50-4d9e-a8c2-ab8b54451c99" >
+				<munit:payload value='#[{&#10;  "body": "&lt;!DOCTYPE html&gt;\r\n&lt;html&gt;\r\n&lt;head&gt;\r\n  &lt;meta charset=\"UTF-8\"/&gt;\r\n  &lt;style&gt;\r\n    body { font-family: Arial; font-size: 14px; }\r\n    table { border-collapse: collapse; width: 100%; }\r\n    th, td { border: 1px solid #aaa; padding: 6px; }\r\n    th { background: #eee; text-align: left; }\r\n  &lt;/style&gt;\r\n&lt;/head&gt;\r\n&lt;body&gt;\r\n\r\n&lt;h3&gt;Sales Batch Summary&lt;/h3&gt;\r\n\r\n&lt;table&gt;\r\n  &lt;tr&gt;&lt;th&gt;Batch Job ID&lt;/th&gt;&lt;td&gt;c1682650-bebd-11f0-8339-0ab4d29efd6d&lt;/td&gt;&lt;/tr&gt;\r\n  &lt;tr&gt;&lt;th&gt;Total Records&lt;/th&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;\r\n  &lt;tr&gt;&lt;th&gt;Success Records&lt;/th&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;\r\n  &lt;tr&gt;&lt;th&gt;Failure Records&lt;/th&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;\r\n&lt;/table&gt;\r\n\r\n&lt;br/&gt;\r\n\r\n&lt;h4&gt;Batch Step Summary&lt;/h4&gt;\r\n&lt;table&gt;\r\n  &lt;tr&gt;\r\n    &lt;th&gt;Batch Step&lt;/th&gt;\r\n    &lt;th&gt;Received Records&lt;/th&gt;\r\n    &lt;th&gt;Success Records&lt;/th&gt;\r\n    &lt;th&gt;Failure Records&lt;/th&gt;\r\n  &lt;/tr&gt;\r\n\r\n  &lt;tr&gt;&lt;td&gt;Batch-Step-Failure&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;batch-step-success&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;\r\n\r\n&lt;/table&gt;\r\n\r\n&lt;/body&gt;\r\n&lt;/html&gt;\r\n"&#10;}]' />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to mule-sales-email-s-impl-sub-flow" doc:id="34e58e09-3e20-4342-a359-dd503b11d6b8" name="mule-sales-email-s-impl-sub-flow"/>
+		</munit:execution>
+	</munit:test>
+
+
+</mule>

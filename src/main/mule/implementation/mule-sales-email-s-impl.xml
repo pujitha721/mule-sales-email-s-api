@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:email="http://www.mulesoft.org/schema/mule/email"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/email http://www.mulesoft.org/schema/mule/email/current/mule-email.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="mule-sales-email-s-impl-sub-flow" doc:id="677a79de-00b7-4256-91ae-8c32ba2a57b6" >
+		<logger level="INFO" doc:name="start" doc:id="92f6dae3-1577-4a6f-81a5-c069225cf5b4" message='flow "mule-sales-email-s-impl-sub-flow" started'/>
+		<ee:transform doc:name="payload" doc:id="7ec1a814-f55e-4f5e-b531-118a8be3e853" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/java
+---
+payload.body as String]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<email:send doc:name="sending mail " doc:id="f438db1b-79f6-4f2c-a769-506b69853069" config-ref="Email_SMTP" fromAddress="${smtp.user}" subject='sales-data-processing-status'>
+			<email:to-addresses >
+				<email:to-address value="${smtp.to}" />
+			</email:to-addresses>
+			<email:body contentType="text/html " >
+			</email:body>
+		</email:send>
+		<logger level="INFO" doc:name="send logger" doc:id="4b2e3ba9-2a3d-4ef3-be4f-f755a3198346" message="#[vars.fileName] records send to email"/>
+		<logger level="INFO" doc:name="end" doc:id="b1e9380a-8458-4017-a9f6-831eca9029ed" message='flow "mule-sales-email-s-impl-sub-flow" ended'/>
+	</sub-flow>
+</mule>

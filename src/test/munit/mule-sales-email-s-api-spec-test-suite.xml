@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="mule-sales-email-s-api-spec-test-suite.xml" />
+	<munit:test name="mule-sales-email-s-api-spec-test-suite-post:\send-notification:application\json:mule-sales-email-s-api-configTest" doc:id="4163ebcc-4135-4406-a328-629b45e13bba" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="29bc8d2c-edfb-4364-9271-d53cd69dafad" processor="flow-ref">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-email-s-impl-sub-flow" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="49841770-b7af-428f-b466-db87a6f3ed47" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post:\send-notification:application\json:mule-sales-email-s-api-config" doc:id="03de00eb-de63-44f2-a5ea-94a812dce7f1" name="post:\send-notification:application\json:mule-sales-email-s-api-config"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:BAD_REQUEST" doc:id="60870bde-33e5-4e62-9810-2fc7c1f7a8b2" description="Test" expectedErrorType="APIKIT:BAD_REQUEST">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="09ded478-7ef2-43d7-b17a-285dcd0de01a" processor="apikit:router">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-email-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:BAD_REQUEST" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-email-s-api-main" doc:id="229bd7e9-3191-4141-9d49-86bd7a90dab1" name="mule-sales-email-s-api-main"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:NOT_FOUND" doc:id="dc62abe6-77af-4f8d-83f9-c02f77990273" description="Test" expectedErrorType="APIKIT:NOT_FOUND" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="53c46c1c-5798-47ef-a575-ec79cc99e12e" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-email-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:NOT_FOUND" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-email-s-api-main" doc:id="59dfc2c8-3d57-429e-8076-b0bec10d700b" name="mule-sales-email-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:METHOD_NOT_ALLOWED" doc:id="62944b0d-4852-4bd8-9778-b3388854814c" description="Test" expectedErrorType="APIKIT:METHOD_NOT_ALLOWED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="93c5a71a-a1c4-451a-92c6-30052977dde5" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-email-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:METHOD_NOT_ALLOWED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-email-s-api-main" doc:id="158eb98c-74be-4559-8814-6fec2f3aff4c" name="mule-sales-email-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:NOT_ACCEPTABLE" doc:id="07643e5e-1afb-4a3d-9da8-2cd86b670cee" description="Test" expectedErrorType="APIKIT:NOT_ACCEPTABLE" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="ab2b5620-ed06-4a5f-8f0c-bb5cfc4e73de" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-email-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:NOT_ACCEPTABLE" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-email-s-api-main" doc:id="545dd4e2-17f4-4cb2-81f3-6893cfad1a2e" name="mule-sales-email-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:UNSUPPORTED_MEDIA_TYPE" doc:id="b2e61ece-02d7-4c10-acd8-2c15ecef6b33" description="Test" expectedErrorType="APIKIT:UNSUPPORTED_MEDIA_TYPE" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="58fad291-6069-4ce1-938f-9f4ccf515af9" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-email-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:UNSUPPORTED_MEDIA_TYPE" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-email-s-api-main" doc:id="2770680f-2e9b-4817-9503-5644e3c0898b" name="mule-sales-email-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:NOT_IMPLEMENTED" doc:id="80699403-9bd8-48ac-8a3d-8181d6d1b507" description="Test" expectedErrorType="APIKIT:NOT_IMPLEMENTED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="905e746b-88b0-44c9-b832-02dd185e3b31" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-email-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:NOT_IMPLEMENTED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-email-s-api-main" doc:id="0ca9cd5d-a88b-40b0-88d6-ed808f266fb8" name="mule-sales-email-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="HTTP:BAD_GATEWAY" doc:id="a4963a93-230b-4e4d-b163-8975cfede6c6" description="Test" expectedErrorType="HTTP:BAD_GATEWAY" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="07aafaa6-81ee-42bc-bbc7-b7a57605b07b" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-email-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:BAD_GATEWAY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-email-s-api-main" doc:id="8d7549b7-be9a-4299-a3e3-6c3e91f5efe7" name="mule-sales-email-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="HTTP:BAD_REQUEST" doc:id="b07eade3-b604-4f8a-aa23-9b3e2652a9ad" description="Test" expectedErrorType="HTTP:BAD_REQUEST" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="bea699cc-7d6d-427c-b433-dba2f1757ace" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-email-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:BAD_REQUEST" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-email-s-api-main" doc:id="21aa789a-86c3-440b-b078-7834d7924a0b" name="mule-sales-email-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="HTTP:NOT_FOUND" doc:id="db9b0952-44ee-4ee3-955f-4637b22afc68" description="Test" expectedErrorType="HTTP:NOT_FOUND" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="1eb9b437-7955-4272-a792-001f4a76de6a" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-email-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:NOT_FOUND" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-email-s-api-main" doc:id="459bc7cc-5654-4cea-87a8-cd0bec86a61b" name="mule-sales-email-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="HTTP:METHOD_NOT_ALLOWED" doc:id="fb3e80f4-cf1a-4f5f-adcf-046fa8b76fd6" description="Test" expectedErrorType="HTTP:METHOD_NOT_ALLOWED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="eab5ffe5-0280-4186-a012-c4f10ab9c7e6" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-email-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:METHOD_NOT_ALLOWED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-email-s-api-main" doc:id="cce72309-2a50-4b8d-ad27-f9264d17f811" name="mule-sales-email-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="EMAIL:SEND" doc:id="7710e038-184b-407b-8817-e57ec3541fad" description="Test" expectedErrorType="EMAIL:SEND" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="25cfa5d9-4710-43e0-ac99-4f7ac59b26ac" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-email-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="EMAIL:SEND" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-email-s-api-main" doc:id="ecf150c5-3ac7-465b-8588-3ccf0002b08a" name="mule-sales-email-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="EMAIL:CONNECTIVITY" doc:id="d5920c2b-9d56-499a-8eb8-41e9f2df0185" description="Test" expectedErrorType="EMAIL:CONNECTIVITY" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="fc1c5ff2-ea38-4fad-ad45-0b0f0c49ca3b" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-email-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="EMAIL:CONNECTIVITY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-email-s-api-main" doc:id="8d411bd2-5eb8-4c95-a1ba-fced97febf66" name="mule-sales-email-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="ANY" doc:id="e1939618-1467-4924-93d3-1be9a30c7c4a" description="Test" expectedErrorType="ANY" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="7a3ecb17-7b59-477f-9fb9-9b21bf559b96" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-email-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="ANY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-email-s-api-main" doc:id="93aa81a1-a53c-4188-bc37-5f505df30fa9" name="mule-sales-email-s-api-main" />
+		</munit:execution>
+	</munit:test>
+
+
+</mule>
